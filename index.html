@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alder Orbit LLC — Applied Physics &amp; Multimodal AI</title>
+  <meta name="description" content="Alder Orbit LLC builds coupled 3D biomechanical, contact-physics, and acoustic inference systems that reconstruct human physical skill from ordinary video and audio.">
+  <meta property="og:title" content="Alder Orbit LLC — Applied Physics &amp; Multimodal AI">
+  <meta property="og:description" content="Coupled 3D hand biomechanics, contact mechanics, and modal acoustics from single-camera recordings.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://alderorbitllc.com/">
+  <meta name="theme-color" content="#090b10">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-bar">
+      <a class="brand" href="/" aria-label="Alder Orbit LLC home">
+        <img src="/favicon.svg" width="32" height="32" alt="">
+        <span>Alder Orbit <span class="brand-llc">LLC</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#fretlight">Fretlight Studio</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#company">Company</a>
+        <a href="/privacy/">Privacy</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Applied Physics · Multimodal AI · Seattle, WA</p>
+          <h1>Reconstructing physical skill from sight and sound.</h1>
+          <p class="hero-lead">
+            Alder Orbit LLC builds coupled 3D biomechanical, contact-physics, and acoustic inference software that turns ordinary single-camera recordings into verifiable physical models of human performance.
+          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#fretlight">Explore Fretlight Studio</a>
+            <a class="btn-secondary" href="#architecture">Technical Approach</a>
+          </div>
+        </div>
+
+        <div class="sim-card" aria-label="Interactive coupled string contact and harmonic wave model">
+          <div class="sim-topbar">
+            <span class="sim-title">COUPLED STRING–CONTACT STATE · INTERACTIVE</span>
+            <div class="sim-modes" role="group" aria-label="Simulation view">
+              <button class="mode-btn active" type="button" data-mode="coupled">Coupled</button>
+              <button class="mode-btn" type="button" data-mode="contact">Contact Rays</button>
+              <button class="mode-btn" type="button" data-mode="acoustics">Harmonics</button>
+            </div>
+          </div>
+          <div class="sim-canvas-wrap">
+            <canvas id="stringSim"></canvas>
+          </div>
+          <div class="sim-footer">
+            <span>Click or drag across strings to excite &amp; refret</span>
+            <span class="sim-readout" id="simReadout">D3 · Fret 3 · 174.6 Hz · Fret load 1.14 N</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fretlight">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Flagship Research &amp; Product</p>
+          <h2>Fretlight Studio</h2>
+          <p class="section-lead">
+            A 3D physical and acoustic performance reconstruction studio for guitar. Watch, slow down, rotate, and audition how a musician actually played every phrase from an ordinary recording.
+          </p>
+        </div>
+
+        <div class="flagship-grid">
+          <div class="panel">
+            <h3>Why neither vision nor audio can solve this alone</h3>
+            <p>
+              In a single-camera recording of a guitarist, fingers continually occlude one another, rapid picking blurs across exposures, and the finger’s own tissue hides the contact site between skin, string, and fret. From pixels alone, a finger hovering a fraction of a millimeter above a string and a finger seating it against a fret are nearly indistinguishable.
+            </p>
+            <p>
+              Pure audio models face the inverse ambiguity: the same pitch exists in up to five positions across a fretboard, and loud bass transients mask quiet inner voices. Fretlight Studio resolves both ambiguities simultaneously by coupling 3D hand kinematics and deformable contact mechanics directly to six-string acoustics—requiring one coherent physical trajectory to explain both the camera frames and the waveform.
+            </p>
+          </div>
+
+          <div class="panel">
+            <h3>Capabilities in active development</h3>
+            <ul class="spec-list">
+              <li>
+                <span class="spec-key">3D Hand &amp; Neck Capture</span>
+                <span class="spec-val">Both hands, all 10 digits &amp; moving guitar</span>
+              </li>
+              <li>
+                <span class="spec-key">Six-String State Tracking</span>
+                <span class="spec-val">Preparation, excitation, sustain &amp; damping</span>
+              </li>
+              <li>
+                <span class="spec-key">Technique Mechanics</span>
+                <span class="spec-val">Plucks, hammer-ons, slides &amp; mutes</span>
+              </li>
+              <li>
+                <span class="spec-key">Interactive Practice</span>
+                <span class="spec-val">Quarter-speed 3D replay &amp; grip auditioning</span>
+              </li>
+              <li>
+                <span class="spec-key">Timebase Discipline</span>
+                <span class="spec-val">Sample-locked native audio &amp; video clocks</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="wrap">
+        <div class="section-header">
+          <p class="section-kicker">Engineering Pillars</p>
+          <h2>Built on closed-loop physical verification</h2>
+          <p class="section-lead">
+            We treat performance capture as an inverse physics problem rather than heuristic post-processing.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar">
+            <span class="pillar-num">01 / JOINT INFERENCE</span>
+            <h3>Multimodal Analysis-by-Synthesis</h3>
+            <p>
+              Visual correspondence, articulated and elastic 3D hand geometry, fretboard registration, and per-string harmonic timbre inform one another without premature hard vetoes or impossible string collisions.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-num">02 / SYNTHETIC MECHANICS</span>
+            <h3>Coupled Physics &amp; Acoustic Simulation</h3>
+            <p>
+              Custom C++ contact-and-string dynamics paired with physically based ray-traced rendering generate exact counterfactual ground truth across occlusions, fret seating forces, buzz thresholds, and articulations.
+            </p>
+          </article>
+
+          <article class="pillar">
+            <span class="pillar-num">03 / RIGOROUS EVALUATION</span>
+            <h3>Sealed Benchmarks &amp; GPU Scale</h3>
+            <p>
+              Every model candidate is trained on reproducible multi-GPU pipelines and graded against sealed multi-performer and hexaphonic reference recordings with strict provenance and timing falsifiers.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="company">
+      <div class="wrap company-grid">
+        <div>
+          <p class="section-kicker">About the Company</p>
+          <h2>Alder Orbit LLC</h2>
+          <p class="section-lead">
+            Alder Orbit LLC is an independent applied-research and software engineering company headquartered in Seattle, Washington. We focus on problems where real-world physical simulation, high-throughput systems engineering, and modern machine learning intersect.
+          </p>
+          <p class="section-lead" style="margin-top: 16px;">
+            Alongside our flagship R&amp;D on Fretlight Studio, we also build and publish standalone interactive titles under our games label at <a class="inline-link" href="https://alderorbitgames.com">alderorbitgames.com</a>.
+          </p>
+        </div>
+
+        <div class="contact-box" id="contact">
+          <h3>Research &amp; Partnership Inquiries</h3>
+          <p>
+            For technical partnerships, research collaboration, or company inquiries, reach our team directly:
+          </p>
+          <a class="mail-link" href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bar">
+      <span>&copy; 2026 Alder Orbit LLC &middot; Seattle, Washington</span>
+      <div class="footer-links">
+        <a href="/privacy/">Privacy Policy</a>
+        <a href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -3,189 +3,160 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Alder Orbit LLC — Applied Physics &amp; Multimodal AI</title>
-  <meta name="description" content="Alder Orbit LLC builds coupled 3D biomechanical, contact-physics, and acoustic inference systems that reconstruct human physical skill from ordinary video and audio.">
-  <meta property="og:title" content="Alder Orbit LLC — Applied Physics &amp; Multimodal AI">
-  <meta property="og:description" content="Coupled 3D hand biomechanics, contact mechanics, and modal acoustics from single-camera recordings.">
+  <title>Fretlight Studio — Every finger. Every string. | Alder Orbit</title>
+  <meta name="description" content="Fretlight Studio tracks both hands and all six strings in guitar video, turning the performance into accurate, editable tab.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="canonical" href="https://alderorbitllc.com/">
+  <meta property="og:title" content="Fretlight Studio — Every finger. Every string.">
+  <meta property="og:description" content="See both hands in 3D, follow the strings and edit the tab as the guitarist plays.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alderorbitllc.com/">
-  <meta name="theme-color" content="#090b10">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
-  <script src="/app.js" defer></script>
+  <meta property="og:image" content="https://alderorbitllc.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Fretlight Studio tracks Pete Lumb’s fingers and highlights the strings as he plays Three Little Boats.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="media/hero-poster-1080p.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="studio.js"></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="wrap nav-bar">
-      <a class="brand" href="/" aria-label="Alder Orbit LLC home">
-        <img src="/favicon.svg" width="32" height="32" alt="">
-        <span>Alder Orbit <span class="brand-llc">LLC</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#fretlight">Fretlight Studio</a>
-        <a href="#architecture">Architecture</a>
-        <a href="#company">Company</a>
-        <a href="/privacy/">Privacy</a>
-        <a class="nav-cta" href="#contact">Contact</a>
-      </nav>
-    </div>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
+    <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.4c0-1.5 1.5-2.2 2.7-1.5L21 10.5a1.75 1.75 0 0 1 0 3L8.2 21.1c-1.2.7-2.7 0-2.7-1.5z"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4.8" stroke-linecap="butt" d="M7.6 3v18m8.8-18v18"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="collapse" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+    <symbol id="volume" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2ZM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+    <symbol id="silent" viewBox="0 0 24 24"><path d="M2 9h4l5-4v14l-5-4H2ZM16 9l6 6m0-6-6 6"/></symbol>
+    <symbol id="pencil" viewBox="0 0 24 24"><path d="m3 21 1-5L16.5 3.5a2.85 2.85 0 0 1 4 4L8 20zM14 6l4 4"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="undo-icon" viewBox="0 0 24 24"><path d="M8 4 2 10l6 6m-5-6h11a7 7 0 0 1 7 7v2"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 1.8 9 5v10.4l-9 5-9-5V6.8zM3.5 7 12 12l8.5-5M12 12v10"/></symbol>
+    <symbol id="joints" viewBox="0 0 24 24"><path d="m5 15 5-9m4 0 5 6m0 3-4 3"/><circle cx="4" cy="17" r="2.25"/><circle cx="12" cy="4.5" r="2.25"/><circle cx="20" cy="13.5" r="2.25"/><circle cx="13" cy="19.5" r="2.25"/></symbol>
+    <symbol id="strings" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20M8 3v18m9-18v18"/></symbol>
+    <symbol id="tab" viewBox="0 0 24 24"><path d="M2 5h3m6 0h11M2 12h11m6 0h3M2 19h5m6 0h9"/><path d="M8 4v2m8 5v2m-6 5v2" stroke-width="3"/></symbol>
+    <symbol id="wave" viewBox="0 0 32 24"><path d="M1 10v4m5-8v12m5-15v18m5-13v8m5-15v22m5-17v12m5-9v6" stroke-width="2.3"/></symbol>
+  </svg>
+  <header class="masthead wrap">
+    <a class="brand" href="./"><img src="favicon.svg" alt="" width="40" height="35">Alder Orbit</a>
+    <nav aria-label="Main">
+      <a href="#studio" aria-current="page">Studio</a>
+      <a href="#company">Company</a>
+      <a href="mailto:contact@alderorbitllc.com" class="contact">Contact <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
   </header>
-
-  <main>
-    <section class="hero">
-      <div class="wrap hero-grid">
+  <main class="wrap">
+    <section id="studio" aria-labelledby="headline">
+      <div class="intro">
         <div>
-          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Applied Physics · Multimodal AI · Seattle, WA</p>
-          <h1>Reconstructing physical skill from sight and sound.</h1>
-          <p class="hero-lead">
-            Alder Orbit LLC builds coupled 3D biomechanical, contact-physics, and acoustic inference software that turns ordinary single-camera recordings into verifiable physical models of human performance.
-          </p>
-          <div class="hero-actions">
-            <a class="btn-primary" href="#fretlight">Explore Fretlight Studio</a>
-            <a class="btn-secondary" href="#architecture">Technical Approach</a>
+          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg>Fretlight Studio</div>
+          <h1 id="headline">Every finger. <span>Every string.</span></h1>
+        </div>
+        <p>Fretlight tracks both hands, all ten fingers, and all six strings directly from ordinary video and audio — turning any guitar performance into accurate, editable tab.</p>
+      </div>
+
+      <div class="player" id="player" role="region" aria-label="Fretlight Studio player">
+        <div class="feeds">
+          <div class="feed performance">
+            <video id="hero" muted playsinline loop preload="auto" poster="media/hero-poster-1080p.jpg" src="media/hero-1080p.mp4" disablepictureinpicture aria-label="Pete Lumb playing Three Little Boats on guitar"></video>
+            <canvas class="tracking" aria-hidden="true"></canvas>
+            <span class="feed-label" id="main-label">Live tracking</span>
+            <ul class="digits" aria-label="Finger colors"></ul>
+            <button id="fullscreen" aria-label="Full screen" title="Full screen"><svg class="icon"><use href="#expand"/></svg></button>
+          </div>
+          <div class="feed fretting">
+            <canvas class="crop" aria-hidden="true"></canvas>
+            <canvas class="tracking" aria-hidden="true"></canvas>
+            <span class="feed-label">Fretting hand</span>
+          </div>
+          <div class="feed picking">
+            <canvas class="crop" aria-hidden="true"></canvas>
+            <canvas class="tracking" aria-hidden="true"></canvas>
+            <span class="feed-label">Picking hand</span>
           </div>
         </div>
-
-        <div class="sim-card" aria-label="Interactive coupled string contact and harmonic wave model">
-          <div class="sim-topbar">
-            <span class="sim-title">COUPLED STRING–CONTACT STATE · INTERACTIVE</span>
-            <div class="sim-modes" role="group" aria-label="Simulation view">
-              <button class="mode-btn active" type="button" data-mode="coupled">Coupled</button>
-              <button class="mode-btn" type="button" data-mode="contact">Contact Rays</button>
-              <button class="mode-btn" type="button" data-mode="acoustics">Harmonics</button>
+        <div class="transport">
+          <button id="play" aria-label="Play" title="Play"><svg class="icon"><use href="#triangle"/></svg></button>
+          <button id="sound" aria-label="Unmute" title="Play with sound"><svg class="icon" aria-hidden="true"><use href="#silent"/></svg><span>Unmute</span></button>
+          <div class="timeline">
+            <input type="range" aria-label="Seek" id="seek" min="0" max="5" step="0.001" value="0">
+            <span class="time"><span id="elapsed">0:00</span> / 0:05</span>
+          </div>
+          <div class="segments rates" role="group" aria-label="Playback speed">
+            <button aria-label="Normal speed" aria-pressed="true" data-rate="1">1×</button>
+            <button aria-label="Half speed" aria-pressed="false" data-rate="0.5">½×</button>
+          </div>
+          <div class="layers" role="group" aria-label="Tracking layers">
+            <button data-layer="mesh" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D Hands</button>
+            <button data-layer="joints" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#joints"/></svg>Finger Joints</button>
+            <button data-layer="strings" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#strings"/></svg>Strings &amp; Frets</button>
+          </div>
+        </div>
+        <div class="score">
+          <div class="score-head">
+            <h2><svg class="icon" aria-hidden="true"><use href="#tab"/></svg>Live tab</h2>
+            <div class="segments modes" role="group" aria-label="Tab source">
+              <button aria-pressed="true" data-mode="video">Fretlight <span>(Hands + Audio)</span></button>
+              <button aria-pressed="false" data-mode="audio">Audio only</button>
+            </div>
+            <span class="hint" id="instruction"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>Click a note to edit</span>
+            <button id="undo" hidden><svg class="icon" aria-hidden="true"><use href="#undo-icon"/></svg>Undo edit</button>
+          </div>
+          <div class="tab" role="group" aria-label="Six-string guitar tab, standard tuning. Select a note to edit its position.">
+            <div class="strings" aria-hidden="true">
+              <span>e</span><span>B</span><span>G</span><span>D</span><span>A</span><span>E</span>
+            </div>
+            <div id="staff">
+              <div id="notes"></div>
+              <div class="cursor"></div>
             </div>
           </div>
-          <div class="sim-canvas-wrap">
-            <canvas id="stringSim"></canvas>
+          <div id="editor" role="dialog" aria-labelledby="which-note" hidden>
+            <div><strong id="which-note"></strong><button id="dismiss" aria-label="Close editor"><svg class="icon"><use href="#close"/></svg></button></div>
+            <div id="alternates" role="group" aria-label="String and fret for the same pitch"></div>
           </div>
-          <div class="sim-footer">
-            <span>Click or drag across strings to excite &amp; refret</span>
-            <span class="sim-readout" id="simReadout">D3 · Fret 3 · 174.6 Hz · Fret load 1.14 N</span>
-          </div>
+          <span class="sr" role="status" id="reading"></span>
         </div>
+        <p id="status" role="alert" hidden></p>
       </div>
+      <p class="credit"><a href="privacy/#credits"><cite>Three Little Boats</cite> · Pete Lumb · Arr. James Franklin · Culture Vannin · CC BY 3.0 / 4.0</a> <span>·</span> <a href="vendor/soma/NOTICE.txt">NVIDIA SOMA-X · Apache 2.0</a></p>
     </section>
 
-    <section class="section" id="fretlight">
-      <div class="wrap">
-        <div class="section-header">
-          <p class="section-kicker">Flagship Research &amp; Product</p>
-          <h2>Fretlight Studio</h2>
-          <p class="section-lead">
-            A 3D physical and acoustic performance reconstruction studio for guitar. Watch, slow down, rotate, and audition how a musician actually played every phrase from an ordinary recording.
-          </p>
-        </div>
-
-        <div class="flagship-grid">
-          <div class="panel">
-            <h3>Why neither vision nor audio can solve this alone</h3>
-            <p>
-              In a single-camera recording of a guitarist, fingers continually occlude one another, rapid picking blurs across exposures, and the finger’s own tissue hides the contact site between skin, string, and fret. From pixels alone, a finger hovering a fraction of a millimeter above a string and a finger seating it against a fret are nearly indistinguishable.
-            </p>
-            <p>
-              Pure audio models face the inverse ambiguity: the same pitch exists in up to five positions across a fretboard, and loud bass transients mask quiet inner voices. Fretlight Studio resolves both ambiguities simultaneously by coupling 3D hand kinematics and deformable contact mechanics directly to six-string acoustics—requiring one coherent physical trajectory to explain both the camera frames and the waveform.
-            </p>
-          </div>
-
-          <div class="panel">
-            <h3>Capabilities in active development</h3>
-            <ul class="spec-list">
-              <li>
-                <span class="spec-key">3D Hand &amp; Neck Capture</span>
-                <span class="spec-val">Both hands, all 10 digits &amp; moving guitar</span>
-              </li>
-              <li>
-                <span class="spec-key">Six-String State Tracking</span>
-                <span class="spec-val">Preparation, excitation, sustain &amp; damping</span>
-              </li>
-              <li>
-                <span class="spec-key">Technique Mechanics</span>
-                <span class="spec-val">Plucks, hammer-ons, slides &amp; mutes</span>
-              </li>
-              <li>
-                <span class="spec-key">Interactive Practice</span>
-                <span class="spec-val">Quarter-speed 3D replay &amp; grip auditioning</span>
-              </li>
-              <li>
-                <span class="spec-key">Timebase Discipline</span>
-                <span class="spec-val">Sample-locked native audio &amp; video clocks</span>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
+    <section class="capabilities" aria-label="Inside Fretlight Studio">
+      <article>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><path d="M9 16V6a2 2 0 0 1 4 0v7V4a2 2 0 0 1 4 0v9-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v9c0 7-4 11-10 11-5 0-7-3-9-6l-4-7c-1-3 2-4 4-2l3 4z"/><path d="m10 20 5 5 5-5m-5 5v-9"/><circle cx="15" cy="16" r="1"/></svg>
+        <h2>Both hands in 3D</h2>
+        <p>See each hand’s 3D surface and 21 joints as fingers form chords, brace the neck and pluck individual strings.</p>
+      </article>
+      <article>
+        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><path d="M2 9V3h6m16 0h6v6m0 14v6h-6M8 29H2v-6M3 11h26M3 16h26M3 21h26M9 8v16m14-16v16"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
+        <h2>Locked to the moving guitar</h2>
+        <p>Fretlight follows the fretboard and all six strings in 3D, lighting up each ringing string as the player moves.</p>
+      </article>
+      <article>
+        <svg class="icon" aria-hidden="true"><use href="#wave"/></svg>
+        <h2>Vision, physics &amp; audio together</h2>
+        <p>One pitch can live on five strings. Hand mechanics and six-string audio reveal the exact fingering and technique.</p>
+      </article>
     </section>
-
-    <section class="section" id="architecture">
-      <div class="wrap">
-        <div class="section-header">
-          <p class="section-kicker">Engineering Pillars</p>
-          <h2>Built on closed-loop physical verification</h2>
-          <p class="section-lead">
-            We treat performance capture as an inverse physics problem rather than heuristic post-processing.
-          </p>
-        </div>
-
-        <div class="pillars-grid">
-          <article class="pillar">
-            <span class="pillar-num">01 / JOINT INFERENCE</span>
-            <h3>Multimodal Analysis-by-Synthesis</h3>
-            <p>
-              Visual correspondence, articulated and elastic 3D hand geometry, fretboard registration, and per-string harmonic timbre inform one another without premature hard vetoes or impossible string collisions.
-            </p>
-          </article>
-
-          <article class="pillar">
-            <span class="pillar-num">02 / SYNTHETIC MECHANICS</span>
-            <h3>Coupled Physics &amp; Acoustic Simulation</h3>
-            <p>
-              Custom C++ contact-and-string dynamics paired with physically based ray-traced rendering generate exact counterfactual ground truth across occlusions, fret seating forces, buzz thresholds, and articulations.
-            </p>
-          </article>
-
-          <article class="pillar">
-            <span class="pillar-num">03 / RIGOROUS EVALUATION</span>
-            <h3>Sealed Benchmarks &amp; GPU Scale</h3>
-            <p>
-              Every model candidate is trained on reproducible multi-GPU pipelines and graded against sealed multi-performer and hexaphonic reference recordings with strict provenance and timing falsifiers.
-            </p>
-          </article>
-        </div>
+    <section id="company" aria-labelledby="company-title">
+      <div>
+        <div class="eyebrow">Alder Orbit</div>
+        <h2 id="company-title">Building Fretlight Studio in Seattle.</h2>
       </div>
-    </section>
-
-    <section class="section" id="company">
-      <div class="wrap company-grid">
-        <div>
-          <p class="section-kicker">About the Company</p>
-          <h2>Alder Orbit LLC</h2>
-          <p class="section-lead">
-            Alder Orbit LLC is an independent applied-research and software engineering company headquartered in Seattle, Washington. We focus on problems where real-world physical simulation, high-throughput systems engineering, and modern machine learning intersect.
-          </p>
-          <p class="section-lead" style="margin-top: 16px;">
-            Alongside our flagship R&amp;D on Fretlight Studio, we also build and publish standalone interactive titles under our games label at <a class="inline-link" href="https://alderorbitgames.com">alderorbitgames.com</a>.
-          </p>
-        </div>
-
-        <div class="contact-box" id="contact">
-          <h3>Research &amp; Partnership Inquiries</h3>
-          <p>
-            For technical partnerships, research collaboration, or company inquiries, reach our team directly:
-          </p>
-          <a class="mail-link" href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>
-        </div>
+      <div>
+        <p>After three years as a software engineer at Stripe, I left to build Fretlight Studio full time — combining 3D computer vision, physical simulation, and acoustic modeling.</p>
+        <a class="email" href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-bar">
-      <span>&copy; 2026 Alder Orbit LLC &middot; Seattle, Washington</span>
-      <div class="footer-links">
-        <a href="/privacy/">Privacy Policy</a>
-        <a href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Alder Orbit LLC</span>
+    <a href="https://alderorbitgames.com/">Alder Orbit Games ↗</a>
+    <a href="privacy/">Privacy &amp; credits</a>
   </footer>
 </body>
 </html>

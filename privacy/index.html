@@ -3,62 +3,43 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Alder Orbit LLC</title>
-  <meta name="description" content="Privacy policy for alderorbitllc.com, operated by Alder Orbit LLC.">
-  <meta name="theme-color" content="#090b10">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/style.css">
+  <title>Privacy &amp; credits — Alder Orbit</title>
+  <meta name="description" content="Privacy, credits and licenses for the Fretlight Studio showcase.">
+  <meta name="theme-color" content="#0a0c10">
+  <link rel="canonical" href="https://alderorbitllc.com/privacy/">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="wrap nav-bar">
-      <a class="brand" href="/" aria-label="Alder Orbit LLC home">
-        <img src="/favicon.svg" width="32" height="32" alt="">
-        <span>Alder Orbit <span class="brand-llc">LLC</span></span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="/#fretlight">Fretlight Studio</a>
-        <a href="/#architecture">Architecture</a>
-        <a href="/#company">Company</a>
-        <a href="/privacy/" aria-current="page">Privacy</a>
-        <a class="nav-cta" href="/#contact">Contact</a>
-      </nav>
-    </div>
+  <header class="masthead wrap">
+    <a class="brand" href="../"><img src="../favicon.svg" alt="" width="40" height="35">Alder Orbit</a>
+    <a href="../#studio" class="contact">← Back to studio</a>
   </header>
-
-  <main class="wrap prose">
-    <p class="section-kicker">Alder Orbit LLC</p>
-    <h1>Website Privacy Policy</h1>
-    <p>Effective December 23, 2026</p>
-
-    <p>
-      This page describes how Alder Orbit LLC handles information on <strong>alderorbitllc.com</strong>. Separate product-specific privacy terms apply to individual mobile titles published at <a class="inline-link" href="https://alderorbitgames.com/privacy/">alderorbitgames.com/privacy</a>.
-    </p>
-
-    <h2>No tracking cookies or third-party analytics</h2>
-    <p>
-      This website is a static informational site. We do not use advertising SDKs, behavioral tracking pixels, cross-site cookies, or third-party analytics scripts on alderorbitllc.com. Standard infrastructure logs (such as IP addresses and HTTP request metadata processed by our DNS and static hosting providers to deliver web pages over TLS and prevent abuse) are handled solely for network delivery and security.
-    </p>
-
-    <h2>Direct correspondence</h2>
-    <p>
-      If you contact us by email at <a class="inline-link" href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a> or another <code>@alderorbitllc.com</code> address, we use your email address and the contents of your message solely to respond to your inquiry, conduct business or research discussions, and comply with applicable legal obligations. We do not sell your contact information.
-    </p>
-
-    <h2>Contact</h2>
-    <p>
-      For privacy questions or requests regarding correspondence with Alder Orbit LLC, email <a class="inline-link" href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>.
-    </p>
+  <main class="wrap legal">
+    <h1>Privacy &amp; credits</h1>
+    <p>We serve the video, sound, fonts and code directly from this site. We don’t use tracking cookies, advertising or analytics.</p>
+    <p>Tab edits stay in the open page and disappear when you reload it. The player doesn’t request access to your camera or microphone. We don’t record what you click or play.</p>
+    <p>GitHub Pages hosts this site. GitHub may log your IP address for security. Read about <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">data collection on GitHub Pages</a> or the separate <a href="https://alderorbitgames.com/privacy/">privacy policies at Alder Orbit Games</a>.</p>
+    <p>Contact us at <a href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>.</p>
+    <section id="credits" aria-labelledby="media-heading">
+      <h2 id="media-heading">Video &amp; audio</h2>
+      <h3>Manx Guitar Lesson – Three Little Boats</h3>
+      <p>Presented by Pete Lumb and published by Culture Vannin. The film credits James Franklin for the guitar arrangement of this traditional Manx air.</p>
+      <p><a href="https://commons.wikimedia.org/wiki/File:Manx_Guitar_Lesson-_Three_Little_Boats_2019.webm">Original recording on Wikimedia Commons</a> · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> / <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
+      <p>Alder Orbit trimmed and re-encoded the recording, including its soundtrack. We cropped the views, adjusted the color, added 3D hand, fretboard, string and tab overlays, and used stills for the poster and sharing image. The player supports muted and half-speed playback.</p>
+      <h2>Hand model &amp; tracking</h2>
+      <p>NVIDIA SOMA-X v0.3.0, native right hand. Copyright © 2026 NVIDIA CORPORATION &amp; AFFILIATES. All rights reserved. Distributed under the Apache License, Version 2.0.</p>
+      <p>Alder Orbit extracted the hand geometry, remapped the skeleton to 21 landmarks and adapted the skinning weights for Fretlight. The player fits that mesh to both hands.</p>
+      <p><a href="https://huggingface.co/nvidia/SOMA-X/tree/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42">Source model</a> · <a href="../vendor/soma/NOTICE.txt">Full notice and modifications</a> · <a href="../vendor/soma/LICENSE">Apache License 2.0</a></p>
+      <p>We used RTMPose for the hand landmarks and SAM 2.1 to separate the hands from the guitar. Fretlight tracks the fretboard, strings and notes.</p>
+      <h2>Typefaces</h2>
+      <p>Instrument Sans and JetBrains Mono are hosted here under the <a href="../fonts/OFL.txt">SIL Open Font License</a>.</p>
+    </section>
   </main>
-
-  <footer class="site-footer">
-    <div class="wrap footer-bar">
-      <span>&copy; 2026 Alder Orbit LLC &middot; Seattle, Washington</span>
-      <div class="footer-links">
-        <a href="/">Home</a>
-        <a href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com</a>
-      </div>
-    </div>
+  <footer class="wrap">
+    <span>© 2026 Alder Orbit LLC</span>
+    <a href="https://alderorbitgames.com/">Alder Orbit Games ↗</a>
+    <a href="../">Studio</a>
   </footer>
 </body>
 </html>

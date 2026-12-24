@@ -1,0 +1,19 @@
+NVIDIA SOMA-X v0.3.0, native right hand
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+Distributed under the Apache License, Version 2.0. See LICENSE.
+Source https://huggingface.co/nvidia/SOMA-X/tree/75acbe89a5082d2d36f1150bde8fb7d7b8d77f42
+
+Source files and SHA-256
+SOMAHand.npz
+233e9225c1da05c6a3dd98107b9f027f2366e3b972bbe67e0d164e5d28619fff
+SOMA_template_rig.usda
+a952cb7bdf4ccd801e355d53122d395b985b69d0d9181439edad5081bb171856
+
+Alder Orbit LLC modified the geometry for Fretlight on 20 December 2026.
+The right hand uses the native SOMA template bind shape, hand topology and
+skin weights. We extracted the hand, expressed the coordinates in millimeters
+relative to the wrist, remapped the skeleton to 21 landmarks, merged skin
+influences and kept four normalized influences per vertex. Coordinates are
+rounded to 0.01 mm and weights to 0.0001. The reduced version also simplifies
+the mesh and preserves the same rest joints. No MANO data or neural network
+weights are included. The rendered pose is an estimate from tracked landmarks.

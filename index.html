@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Fretlight Studio — Every finger. Every string. | Alder Orbit</title>
-  <meta name="description" content="Fretlight Studio tracks both hands and all six strings in guitar video, turning the performance into accurate, editable tab.">
+  <title>Fretlight Studio — Alder Orbit</title>
+  <meta name="description" content="Fretlight Studio by Alder Orbit LLC.">
   <meta name="theme-color" content="#0a0c10">
   <link rel="canonical" href="https://alderorbitllc.com/">
-  <meta property="og:title" content="Fretlight Studio — Every finger. Every string.">
-  <meta property="og:description" content="See both hands in 3D, follow the strings and edit the tab as the guitarist plays.">
+  <meta property="og:title" content="Fretlight Studio — Alder Orbit">
+  <meta property="og:description" content="3D hand, string, and tab tracking from guitar video.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alderorbitllc.com/">
   <meta property="og:image" content="https://alderorbitllc.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Fretlight Studio tracks Pete Lumb’s fingers and highlights the strings as he plays Three Little Boats.">
+  <meta property="og:image:alt" content="Fretlight Studio live hand and string tracking on guitar video.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
   <link rel="stylesheet" href="style.css">
   <script type="module" src="studio.js"></script>
 </head>
-<body id="top">
+<body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
     <symbol id="triangle" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 4.4c0-1.5 1.5-2.2 2.7-1.5L21 10.5a1.75 1.75 0 0 1 0 3L8.2 21.1c-1.2.7-2.7 0-2.7-1.5z"/></symbol>
@@ -38,123 +38,87 @@
     <symbol id="joints" viewBox="0 0 24 24"><path d="m5 15 5-9m4 0 5 6m0 3-4 3"/><circle cx="4" cy="17" r="2.25"/><circle cx="12" cy="4.5" r="2.25"/><circle cx="20" cy="13.5" r="2.25"/><circle cx="13" cy="19.5" r="2.25"/></symbol>
     <symbol id="strings" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20M8 3v18m9-18v18"/></symbol>
     <symbol id="tab" viewBox="0 0 24 24"><path d="M2 5h3m6 0h11M2 12h11m6 0h3M2 19h5m6 0h9"/><path d="M8 4v2m8 5v2m-6 5v2" stroke-width="3"/></symbol>
-    <symbol id="wave" viewBox="0 0 32 24"><path d="M1 10v4m5-8v12m5-15v18m5-13v8m5-15v22m5-17v12m5-9v6" stroke-width="2.3"/></symbol>
   </svg>
+
   <header class="masthead wrap">
-    <a class="brand" href="./"><img src="favicon.svg" alt="" width="40" height="35">Alder Orbit</a>
-    <nav aria-label="Main">
-      <a href="#studio" aria-current="page">Studio</a>
-      <a href="#company">Company</a>
-      <a href="mailto:contact@alderorbitllc.com" class="contact">Contact <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-    </nav>
+    <a class="brand" href="./">
+      <img src="favicon.svg" alt="" width="34" height="30">
+      <h1>Fretlight Studio</h1>
+      <span class="byline">Alder Orbit</span>
+    </a>
+    <a href="mailto:contact@alderorbitllc.com" class="contact">contact@alderorbitllc.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
   </header>
-  <main class="wrap">
-    <section id="studio" aria-labelledby="headline">
-      <div class="intro">
-        <div>
-          <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#wave"/></svg>Fretlight Studio</div>
-          <h1 id="headline">Every finger. <span>Every string.</span></h1>
-        </div>
-        <p>Fretlight tracks both hands, all ten fingers, and all six strings directly from ordinary video and audio — turning any guitar performance into accurate, editable tab.</p>
-      </div>
 
-      <div class="player" id="player" role="region" aria-label="Fretlight Studio player">
-        <div class="feeds">
-          <div class="feed performance">
-            <video id="hero" muted playsinline loop preload="auto" poster="media/hero-poster-1080p.jpg" src="media/hero-1080p.mp4" disablepictureinpicture aria-label="Pete Lumb playing Three Little Boats on guitar"></video>
-            <canvas class="tracking" aria-hidden="true"></canvas>
-            <span class="feed-label" id="main-label">Live tracking</span>
-            <ul class="digits" aria-label="Finger colors"></ul>
-            <button id="fullscreen" aria-label="Full screen" title="Full screen"><svg class="icon"><use href="#expand"/></svg></button>
+  <main class="wrap stage-wrap">
+    <div class="player" id="player" role="region" aria-label="Fretlight Studio player">
+      <div class="feeds">
+        <div class="feed performance">
+          <video id="hero" muted playsinline loop preload="auto" poster="media/hero-poster-1080p.jpg" src="media/hero-1080p.mp4" disablepictureinpicture aria-label="Pete Lumb playing Three Little Boats on guitar"></video>
+          <canvas class="tracking" aria-hidden="true"></canvas>
+          <span class="feed-label" id="main-label">Live tracking</span>
+          <ul class="digits" aria-label="Finger colors"></ul>
+          <button id="fullscreen" aria-label="Full screen" title="Full screen"><svg class="icon"><use href="#expand"/></svg></button>
+        </div>
+        <div class="feed fretting">
+          <canvas class="crop" aria-hidden="true"></canvas>
+          <canvas class="tracking" aria-hidden="true"></canvas>
+          <span class="feed-label">Fretting hand</span>
+        </div>
+        <div class="feed picking">
+          <canvas class="crop" aria-hidden="true"></canvas>
+          <canvas class="tracking" aria-hidden="true"></canvas>
+          <span class="feed-label">Picking hand</span>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" aria-label="Play" title="Play"><svg class="icon"><use href="#triangle"/></svg></button>
+        <button id="sound" aria-label="Unmute" title="Play with sound"><svg class="icon" aria-hidden="true"><use href="#silent"/></svg><span>Unmute</span></button>
+        <div class="timeline">
+          <input type="range" aria-label="Seek" id="seek" min="0" max="5" step="0.001" value="0">
+          <span class="time"><span id="elapsed">0:00</span> / 0:05</span>
+        </div>
+        <div class="segments rates" role="group" aria-label="Playback speed">
+          <button aria-label="Normal speed" aria-pressed="true" data-rate="1">1×</button>
+          <button aria-label="Half speed" aria-pressed="false" data-rate="0.5">½×</button>
+        </div>
+        <div class="layers" role="group" aria-label="Tracking layers">
+          <button data-layer="mesh" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D Hands</button>
+          <button data-layer="joints" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#joints"/></svg>Finger Joints</button>
+          <button data-layer="strings" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#strings"/></svg>Strings &amp; Frets</button>
+        </div>
+      </div>
+      <div class="score">
+        <div class="score-head">
+          <h2><svg class="icon" aria-hidden="true"><use href="#tab"/></svg>Live tab</h2>
+          <div class="segments modes" role="group" aria-label="Tab source">
+            <button aria-pressed="true" data-mode="video">Fretlight <span>(Hands + Audio)</span></button>
+            <button aria-pressed="false" data-mode="audio">Audio only</button>
           </div>
-          <div class="feed fretting">
-            <canvas class="crop" aria-hidden="true"></canvas>
-            <canvas class="tracking" aria-hidden="true"></canvas>
-            <span class="feed-label">Fretting hand</span>
+          <span class="hint" id="instruction"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>Click a note to edit</span>
+          <button id="undo" hidden><svg class="icon" aria-hidden="true"><use href="#undo-icon"/></svg>Undo edit</button>
+        </div>
+        <div class="tab" role="group" aria-label="Six-string guitar tab, standard tuning. Select a note to edit its position.">
+          <div class="strings" aria-hidden="true">
+            <span>e</span><span>B</span><span>G</span><span>D</span><span>A</span><span>E</span>
           </div>
-          <div class="feed picking">
-            <canvas class="crop" aria-hidden="true"></canvas>
-            <canvas class="tracking" aria-hidden="true"></canvas>
-            <span class="feed-label">Picking hand</span>
+          <div id="staff">
+            <div id="notes"></div>
+            <div class="cursor"></div>
           </div>
         </div>
-        <div class="transport">
-          <button id="play" aria-label="Play" title="Play"><svg class="icon"><use href="#triangle"/></svg></button>
-          <button id="sound" aria-label="Unmute" title="Play with sound"><svg class="icon" aria-hidden="true"><use href="#silent"/></svg><span>Unmute</span></button>
-          <div class="timeline">
-            <input type="range" aria-label="Seek" id="seek" min="0" max="5" step="0.001" value="0">
-            <span class="time"><span id="elapsed">0:00</span> / 0:05</span>
-          </div>
-          <div class="segments rates" role="group" aria-label="Playback speed">
-            <button aria-label="Normal speed" aria-pressed="true" data-rate="1">1×</button>
-            <button aria-label="Half speed" aria-pressed="false" data-rate="0.5">½×</button>
-          </div>
-          <div class="layers" role="group" aria-label="Tracking layers">
-            <button data-layer="mesh" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#cube"/></svg>3D Hands</button>
-            <button data-layer="joints" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#joints"/></svg>Finger Joints</button>
-            <button data-layer="strings" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#strings"/></svg>Strings &amp; Frets</button>
-          </div>
+        <div id="editor" role="dialog" aria-labelledby="which-note" hidden>
+          <div><strong id="which-note"></strong><button id="dismiss" aria-label="Close editor"><svg class="icon"><use href="#close"/></svg></button></div>
+          <div id="alternates" role="group" aria-label="String and fret for the same pitch"></div>
         </div>
-        <div class="score">
-          <div class="score-head">
-            <h2><svg class="icon" aria-hidden="true"><use href="#tab"/></svg>Live tab</h2>
-            <div class="segments modes" role="group" aria-label="Tab source">
-              <button aria-pressed="true" data-mode="video">Fretlight <span>(Hands + Audio)</span></button>
-              <button aria-pressed="false" data-mode="audio">Audio only</button>
-            </div>
-            <span class="hint" id="instruction"><svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>Click a note to edit</span>
-            <button id="undo" hidden><svg class="icon" aria-hidden="true"><use href="#undo-icon"/></svg>Undo edit</button>
-          </div>
-          <div class="tab" role="group" aria-label="Six-string guitar tab, standard tuning. Select a note to edit its position.">
-            <div class="strings" aria-hidden="true">
-              <span>e</span><span>B</span><span>G</span><span>D</span><span>A</span><span>E</span>
-            </div>
-            <div id="staff">
-              <div id="notes"></div>
-              <div class="cursor"></div>
-            </div>
-          </div>
-          <div id="editor" role="dialog" aria-labelledby="which-note" hidden>
-            <div><strong id="which-note"></strong><button id="dismiss" aria-label="Close editor"><svg class="icon"><use href="#close"/></svg></button></div>
-            <div id="alternates" role="group" aria-label="String and fret for the same pitch"></div>
-          </div>
-          <span class="sr" role="status" id="reading"></span>
-        </div>
-        <p id="status" role="alert" hidden></p>
+        <span class="sr" role="status" id="reading"></span>
       </div>
-      <p class="credit"><a href="privacy/#credits"><cite>Three Little Boats</cite> · Pete Lumb · Arr. James Franklin · Culture Vannin · CC BY 3.0 / 4.0</a> <span>·</span> <a href="vendor/soma/NOTICE.txt">NVIDIA SOMA-X · Apache 2.0</a></p>
-    </section>
-
-    <section class="capabilities" aria-label="Inside Fretlight Studio">
-      <article>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><path d="M9 16V6a2 2 0 0 1 4 0v7V4a2 2 0 0 1 4 0v9-7a2 2 0 0 1 4 0v8-4a2 2 0 0 1 4 0v9c0 7-4 11-10 11-5 0-7-3-9-6l-4-7c-1-3 2-4 4-2l3 4z"/><path d="m10 20 5 5 5-5m-5 5v-9"/><circle cx="15" cy="16" r="1"/></svg>
-        <h2>Both hands in 3D</h2>
-        <p>See each hand’s 3D surface and 21 joints as fingers form chords, brace the neck and pluck individual strings.</p>
-      </article>
-      <article>
-        <svg class="icon" aria-hidden="true" viewBox="0 0 32 32"><path d="M2 9V3h6m16 0h6v6m0 14v6h-6M8 29H2v-6M3 11h26M3 16h26M3 21h26M9 8v16m14-16v16"/><circle cx="16" cy="16" r="2.4" fill="currentColor"/></svg>
-        <h2>Locked to the moving guitar</h2>
-        <p>Fretlight follows the fretboard and all six strings in 3D, lighting up each ringing string as the player moves.</p>
-      </article>
-      <article>
-        <svg class="icon" aria-hidden="true"><use href="#wave"/></svg>
-        <h2>Vision, physics &amp; audio together</h2>
-        <p>One pitch can live on five strings. Hand mechanics and six-string audio reveal the exact fingering and technique.</p>
-      </article>
-    </section>
-    <section id="company" aria-labelledby="company-title">
-      <div>
-        <div class="eyebrow">Alder Orbit</div>
-        <h2 id="company-title">Building Fretlight Studio in Seattle.</h2>
-      </div>
-      <div>
-        <p>After three years as a software engineer at Stripe, I left to build Fretlight Studio full time — combining 3D computer vision, physical simulation, and acoustic modeling.</p>
-        <a class="email" href="mailto:contact@alderorbitllc.com">contact@alderorbitllc.com <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
-      </div>
-    </section>
+      <p id="status" role="alert" hidden></p>
+    </div>
   </main>
+
   <footer class="wrap">
-    <span>© 2026 Alder Orbit LLC</span>
+    <span>Alder Orbit LLC · Seattle · Founded by a former Stripe engineer</span>
+    <a href="privacy/#credits"><cite>Three Little Boats</cite> · Pete Lumb · CC BY</a>
     <a href="https://alderorbitgames.com/">Alder Orbit Games ↗</a>
     <a href="privacy/">Privacy &amp; credits</a>
   </footer>
